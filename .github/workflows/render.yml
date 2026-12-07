@@ -1,4 +1,3 @@
-# Render video 3D di GitHub. Jalankan manual: Actions > render > Run workflow.
 name: render
 on:
   workflow_dispatch:
@@ -6,52 +5,98 @@ on:
       story:
         description: "Folder cerita (harus berisi storyboard.json dan suara/voice.mp3)"
         default: "stories/001-minapadi"
+      bagian:
+        description: "Jumlah job paralel (maks 20)"
+        default: "12"
+
+env:
+  STORY: ${{ inputs.story }}
+
 jobs:
-  render:
+  prep:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    outputs:
+      matrix: ${{ steps.bagi.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy pillow pytest
+      - run: pytest -q
+      - id: bagi
+        run: echo "matrix=$(python -m engine.cli bagi "$STORY" "${{ inputs.bagian }}")" >> "$GITHUB_OUTPUT"
+
+  bagian:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prep.outputs.matrix) }}
     env:
-      STORY: ${{ inputs.story }}
       NODE_PATH: ${{ github.workspace }}/node_modules
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-
-      - name: Pasang dependensi
+      - name: Pasang ffmpeg & dependensi
         run: |
-          pip install numpy pillow pytest
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install numpy pillow
           npm install --no-save playwright
-          npx playwright install --with-deps chromium
-          ffmpeg -version | head -1
+      - name: Cache browser Playwright
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-v1
+      - name: Pasang Chromium
+        run: |
+          if [ "${{ steps.pw.outputs.cache-hit }}" = "true" ]; then npx playwright install-deps chromium; else npx playwright install --with-deps chromium; fi
+      - name: Render bagian ${{ matrix.n }} (scene ${{ matrix.dari }}-${{ matrix.sampai }})
+        run: |
+          mkdir -p parts
+          python -m engine.cli render3d-bagian "$STORY" ${{ matrix.dari }} ${{ matrix.sampai }} "parts/bagian-$(printf %02d ${{ matrix.n }}).mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bagian-${{ matrix.n }}
+          path: parts/*.mp4
+          retention-days: 1
 
-      - name: Tes cepat
-        run: pytest -q
-
-      - name: Render 3D (sekitar 15-25 menit, di CPU)
-        run: python -m engine.cli render3d "$STORY"
-
+  gabung:
+    needs: bagian
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pasang ffmpeg & dependensi
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install numpy pillow
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bagian-*
+          path: parts
+          merge-multiple: true
+      - name: Sambung + campur audio
+        run: python -m engine.cli gabung "$STORY" parts
       - name: QA video
         run: python -m engine.cli qa "$STORY"
-
       - name: Paket upload
         run: python -m engine.cli paket "$STORY"
-
-      - name: Versi kecil (mudah dikirim ke HP)
-        run: |
-          SLUG=$(basename "$STORY")
-          ffmpeg -y -v error -i "out/$SLUG.mp4" -c:v libx264 -crf 27 -preset veryfast -c:a aac -b:a 128k "out/$SLUG-kecil.mp4"
-          ls -la out
-
-      - name: Simpan hasil
+      - name: Simpan hasil (video penuh)
         uses: actions/upload-artifact@v4
         with:
           name: video-${{ github.run_number }}
           path: |
             out/*.mp4
             out/upload-*/
+            !out/upload-*/video.mp4
             ${{ inputs.story }}/qa.md
           retention-days: 14
