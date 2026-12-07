@@ -1,0 +1,1513 @@
+{
+ "set": "sawah",
+ "dekor": {
+  "hook": [
+   {
+    "jenis": "ikan",
+    "x": 0.7,
+    "dy": -95,
+    "skala": 0.9,
+    "lompat": true
+   },
+   {
+    "jenis": "ikan",
+    "x": 0.45,
+    "dy": -70,
+    "skala": 0.8,
+    "hadap": -1
+   },
+   {
+    "jenis": "ikan",
+    "x": 0.9,
+    "dy": -120,
+    "skala": 0.7
+   }
+  ],
+  "setup": [
+   {
+    "jenis": "padi",
+    "x": 0.1,
+    "dy": 70,
+    "skala": 0.4
+   },
+   {
+    "jenis": "padi",
+    "x": 0.9,
+    "dy": 70,
+    "skala": 0.4
+   }
+  ],
+  "tenang": [
+   {
+    "jenis": "ikan",
+    "x": 0.3,
+    "dy": -80,
+    "skala": 0.8
+   },
+   {
+    "jenis": "ikan",
+    "x": 0.7,
+    "dy": -100,
+    "skala": 0.8,
+    "hadap": -1,
+    "lompat": true
+   }
+  ],
+  "eskalasi": [
+   {
+    "jenis": "ikan",
+    "x": 0.45,
+    "dy": -80,
+    "skala": 0.9
+   },
+   {
+    "jenis": "ikan",
+    "x": 0.75,
+    "dy": -110,
+    "skala": 0.8,
+    "lompat": true
+   }
+  ],
+  "kamu-tahu": [
+   {
+    "jenis": "ikan",
+    "x": 0.25,
+    "dy": -90,
+    "skala": 0.9
+   },
+   {
+    "jenis": "ikan",
+    "x": 0.8,
+    "dy": -80,
+    "skala": 0.9,
+    "hadap": -1
+   }
+  ],
+  "payoff": [
+   {
+    "jenis": "ikan",
+    "x": 0.5,
+    "dy": -90,
+    "skala": 0.9,
+    "lompat": true
+   }
+  ]
+ },
+ "tokoh": {
+  "hero": {
+   "kulit": "#ebbb8f",
+   "warna": "#3f7a8c",
+   "celana": "#4b3b2e",
+   "rambut": "#1a1520",
+   "gayaRambut": "rapi",
+   "topi": "caping",
+   "kumis": false,
+   "lengan": "pendek"
+  },
+  "pengejek": {
+   "kulit": "#d49a6c",
+   "warna": "#cdbf9d",
+   "celana": "#2f2a33",
+   "rambut": "#222",
+   "topi": "peci",
+   "jenggot": true,
+   "sarung": "coklat",
+   "lengan": "panjang"
+  },
+  "warga1": {
+   "kulit": "#e0a878",
+   "warna": "#d9577a",
+   "celana": "#3a2f40",
+   "rambut": "#222",
+   "topi": "kerudung",
+   "warna_topi": "#3f9c6a",
+   "sarung": "coklat",
+   "lengan": "panjang"
+  },
+  "warga2": {
+   "kulit": "#c98d5e",
+   "warna": "#a8362f",
+   "celana": "#3d3a45",
+   "rambut": "#1b1b1b",
+   "gayaRambut": "pendek",
+   "topi": "caping",
+   "kemeja": "kotak",
+   "kumis": true,
+   "lengan": "pendek"
+  },
+  "warga3": {
+   "kulit": "#e4b48a",
+   "warna": "#f2c744",
+   "celana": "#3b5aa0",
+   "rambut": "#2b1d16",
+   "gayaRambut": "jambul",
+   "lengan": "pendek"
+  },
+  "warga4": {
+   "kulit": "#d9a679",
+   "warna": "#7a5aa8",
+   "celana": "#2f2a33",
+   "rambut": "#eee",
+   "topi": "kerudung",
+   "warna_topi": "#b79adf",
+   "sarung": "coklat",
+   "lengan": "panjang"
+  }
+ },
+ "kartu": {
+  "kamu-tahu": [
+   {
+    "scene": 1,
+    "jenis": "catatan",
+    "judul": "Minapadi",
+    "langkah": [
+     {
+      "ikon": "hama",
+      "teks": "Ikan makan hama & gulma"
+     },
+     {
+      "ikon": "pupuk",
+      "teks": "Kotoran jadi pupuk"
+     },
+     {
+      "ikon": "padi",
+      "teks": "Padi tumbuh subur"
+     }
+    ],
+    "kaki": "+ ikan saat panen",
+    "mulai": 0.04,
+    "durasiAnim": 3.6,
+    "tahan": 2.2
+   },
+   {
+    "scene": 2,
+    "jenis": "vs",
+    "kiri": {
+     "judul": "Cuma padi",
+     "sub": "1 hasil",
+     "ikon": "padi",
+     "tanda": "silang"
+    },
+    "kanan": {
+     "judul": "Padi + ikan",
+     "sub": "2 hasil",
+     "ikon": "ikan",
+     "tanda": "cek"
+    },
+    "mulai": 0.55,
+    "y": 0.3
+   }
+  ],
+  "payoff": [
+   {
+    "scene": 0,
+    "jenis": "chip",
+    "teks": "PANEN",
+    "warna": "hijau",
+    "x": 0.5,
+    "y": 0.09,
+    "mulai": 0.0
+   }
+  ]
+ },
+ "adegan": {
+  "1": {
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -3.3,
+       1.7,
+       3.0
+      ],
+      "target": [
+       -0.35,
+       0.6,
+       -1.5
+      ],
+      "fov": 44,
+      "aper": 0.9
+     },
+     {
+      "t": 1,
+      "pos": [
+       -2.9,
+       1.6,
+       2.5
+      ],
+      "target": [
+       -0.25,
+       0.55,
+       -1.5
+      ],
+      "fov": 44,
+      "aper": 0.9
+     }
+    ]
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.27,
+     "aksi": "tuang",
+     "hadap": 1,
+     "yaw": 2.75,
+     "z": 0.2
+    }
+   ],
+   "props": [
+    {
+     "jenis": "hujan-ikan",
+     "dari": "hero",
+     "mode": "tuang",
+     "mulai": 0.12,
+     "n": 14
+    }
+   ]
+  },
+  "2": {
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -0.3,
+       1.4,
+       4.2
+      ],
+      "target": [
+       -0.2,
+       1.15,
+       0
+      ],
+      "fov": 40,
+      "aper": 0.9
+     },
+     {
+      "t": 0.25,
+      "pos": [
+       -0.2,
+       3.8,
+       5.5
+      ],
+      "target": [
+       0,
+       0.9,
+       -8
+      ],
+      "fov": 42,
+      "aper": 0.6
+     },
+     {
+      "t": 1,
+      "pos": [
+       0,
+       58,
+       16
+      ],
+      "target": [
+       0,
+       0,
+       -19
+      ],
+      "fov": 44,
+      "aper": 0.1
+     }
+    ]
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.34,
+     "aksi": "tunjuk",
+     "hadap": 1
+    }
+   ],
+   "props": [
+    {
+     "jenis": "hektar",
+     "x0": -15,
+     "x1": 15,
+     "z0": -4,
+     "z1": -34,
+     "akhir": 0.85,
+     "tebal": 0.5
+    }
+   ],
+   "kartu": [
+    {
+     "jenis": "chip",
+     "teks": "SAWAH 1 HEKTARE",
+     "warna": "kuning",
+     "x": 0.5,
+     "y": 0.09,
+     "mulai": 0.1
+    },
+    {
+     "jenis": "chip",
+     "teks": "1 ha = 100 m × 100 m",
+     "warna": "hijau",
+     "x": 0.5,
+     "y": 0.15,
+     "mulai": 0.55
+    }
+   ],
+   "kabut": 0.22
+  },
+  "3": {
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       1.0,
+       1.0,
+       -4.8
+      ],
+      "target": [
+       -0.35,
+       0.85,
+       0.1
+      ],
+      "fov": 42,
+      "aper": 0.6
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.3,
+       0.95,
+       -4.0
+      ],
+      "target": [
+       -0.4,
+       0.85,
+       0.1
+      ],
+      "fov": 40,
+      "aper": 0.6
+     }
+    ]
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.38,
+     "z": -0.5,
+     "aksi": "jongkok_diam",
+     "hadap": 1,
+     "yaw": 3.14
+    },
+    {
+     "id": "pengejek",
+     "x": 0.95,
+     "z": 0.9,
+     "aksi": "jalan",
+     "jalan_ke": 0.55,
+     "mulai": 0.35,
+     "lama": 0.3,
+     "aksi_akhir": "melongok",
+     "ganti": 0.68,
+     "hadap": -1,
+     "yaw": 3.0,
+     "label": "Pak Haji"
+    }
+   ],
+   "props": [
+    {
+     "jenis": "ikan",
+     "skala": 0.8,
+     "rute": {
+      "x0": 0.5,
+      "x1": 0.9,
+      "z": -2.3,
+      "per": 9
+     }
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.32,
+     "rute": {
+      "x0": 0.3,
+      "x1": 0.62,
+      "z": -2.1,
+      "per": 9
+     },
+     "seed": 1
+    }
+   ]
+  },
+  "4": {
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       0.5,
+       1.2,
+       4.3
+      ],
+      "target": [
+       0.2,
+       1.05,
+       0
+      ],
+      "fov": 38,
+      "aper": 1.2
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.3,
+       1.2,
+       3.5
+      ],
+      "target": [
+       0.17,
+       1.1,
+       0
+      ],
+      "fov": 36,
+      "aper": 1.8
+     }
+    ]
+   },
+   "fokus": "pengejek",
+   "aktor": [
+    {
+     "id": "pengejek",
+     "x": 0.55,
+     "aksi": "perut",
+     "aksi_akhir": "tolak",
+     "ganti": 0.55,
+     "hadap": -1,
+     "yaw": -0.35
+    }
+   ],
+   "bubble": {
+    "oleh": "pengejek",
+    "teks": "\"Ikan di sawah? Padimu nanti dimakan ikan!\"",
+    "mulai": 0.5
+   }
+  },
+  "5": {
+   "kamera": {
+    "orbit": {
+     "c": [
+      -0.1,
+      0,
+      -1.0
+     ],
+     "r": 4.4,
+     "h": 1.45,
+     "a0": -55,
+     "a1": 38,
+     "t0": [
+      -0.75,
+      0.8,
+      -1.0
+     ],
+     "t1": [
+      0.15,
+      0.7,
+      -1.0
+     ],
+     "fov": 40,
+     "aper": 0.7
+    }
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.22,
+     "aksi": "diam",
+     "aksi_akhir": "gali",
+     "ganti": 0.3,
+     "hadap": 1,
+     "yaw": 1.25,
+     "maju": 0.25,
+     "maju_mulai": 0.36,
+     "maju_akhir": 0.95,
+     "z": -1.12
+    }
+   ],
+   "props": [
+    {
+     "jenis": "parit",
+     "x0": 0.407,
+     "x1": 0.655,
+     "z": -0.95,
+     "mulai": 0.36,
+     "akhir": 0.95
+    },
+    {
+     "jenis": "tanah",
+     "dari": "hero",
+     "t0f": 0.3,
+     "T": 1.15,
+     "strike": 0.5
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.8,
+     "rute": {
+      "x0": 0.5,
+      "x1": 0.9,
+      "z": -2.3,
+      "per": 9
+     }
+    }
+   ]
+  },
+  "6": {
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -0.3,
+       0.5,
+       -0.5
+      ],
+      "target": [
+       -0.1,
+       0.2,
+       -3.2
+      ],
+      "fov": 40,
+      "aper": 1.4
+     },
+     {
+      "t": 0.46,
+      "pos": [
+       0.15,
+       0.46,
+       -0.5
+      ],
+      "target": [
+       0.1,
+       0.2,
+       -3.2
+      ],
+      "fov": 40,
+      "aper": 1.4
+     },
+     {
+      "t": 0.58,
+      "pos": [
+       0.5,
+       1.25,
+       4.9
+      ],
+      "target": [
+       0.5,
+       1.1,
+       0
+      ],
+      "fov": 38,
+      "aper": 0.9
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.45,
+       1.25,
+       4.4
+      ],
+      "target": [
+       0.4,
+       1.1,
+       0
+      ],
+      "fov": 38,
+      "aper": 0.9
+     }
+    ]
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.25,
+     "aksi": "tolak",
+     "hadap": 1
+    },
+    {
+     "id": "pengejek",
+     "x": 0.78,
+     "aksi": "perut",
+     "hadap": -1,
+     "yaw": -0.4
+    }
+   ],
+   "props": [
+    {
+     "jenis": "parit",
+     "x0": 0.407,
+     "x1": 0.655,
+     "z": -0.95,
+     "selesai": true
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.14,
+     "rute": {
+      "x0": 0.43,
+      "x1": 0.63,
+      "z": -0.95,
+      "per": 6
+     },
+     "y": 0.12,
+     "seed": 3
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.32,
+     "rute": {
+      "x0": 0.3,
+      "x1": 0.62,
+      "z": -2.1,
+      "per": 9
+     },
+     "seed": 1
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.36,
+     "rute": {
+      "x0": 0.35,
+      "x1": 0.7,
+      "z": -2.7,
+      "per": 9
+     },
+     "seed": 2,
+     "v": 0.8
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.32,
+     "rute": {
+      "x0": 0.25,
+      "x1": 0.55,
+      "z": -3.2,
+      "per": 9
+     },
+     "seed": 5,
+     "v": 1.1
+    }
+   ]
+  },
+  "7": {
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       1.3,
+       1.75,
+       -6.6
+      ],
+      "target": [
+       0,
+       0.6,
+       0.3
+      ],
+      "fov": 42,
+      "aper": 0.5
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.3,
+       1.65,
+       -6.2
+      ],
+      "target": [
+       0,
+       0.65,
+       0.3
+      ],
+      "fov": 42,
+      "aper": 0.5
+     }
+    ]
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.3,
+     "z": -0.2,
+     "aksi": "jongkok",
+     "hadap": 1,
+     "yaw": 3.14
+    },
+    {
+     "id": "pengejek",
+     "x": 0.7,
+     "z": 0.1,
+     "aksi": "tolak",
+     "hadap": -1,
+     "yaw": 2.9
+    },
+    {
+     "id": "warga1",
+     "x": 1.0,
+     "aksi": "keranjang",
+     "jalan_ke": -0.1,
+     "mulai": 0,
+     "lama": 0.8,
+     "z": 1.8,
+     "noleh": {
+      "mulai": 0.1
+     }
+    },
+    {
+     "id": "warga2",
+     "x": -0.1,
+     "aksi": "bahu",
+     "jalan_ke": 1.0,
+     "mulai": 0.05,
+     "lama": 0.8,
+     "z": 2.3,
+     "noleh": {
+      "mulai": 0.1
+     }
+    },
+    {
+     "id": "warga3",
+     "x": 1.0,
+     "aksi": "diam",
+     "jalan_ke": -0.1,
+     "mulai": 0.25,
+     "lama": 0.7,
+     "z": 1.5,
+     "skala": 0.72,
+     "noleh": {
+      "mulai": 0.1
+     }
+    },
+    {
+     "id": "warga4",
+     "x": -0.1,
+     "aksi": "keranjang",
+     "jalan_ke": 1.0,
+     "mulai": 0.3,
+     "lama": 0.65,
+     "z": 2.1,
+     "noleh": {
+      "mulai": 0.1
+     }
+    }
+   ],
+   "props": [
+    {
+     "jenis": "parit",
+     "x0": 0.407,
+     "x1": 0.655,
+     "z": -0.95,
+     "selesai": true
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.3,
+     "rute": {
+      "x0": 0.43,
+      "x1": 0.63,
+      "z": -0.95,
+      "per": 6
+     },
+     "y": 0.12,
+     "seed": 3
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.32,
+     "rute": {
+      "x0": 0.3,
+      "x1": 0.62,
+      "z": -2.1,
+      "per": 9
+     },
+     "seed": 1
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.36,
+     "rute": {
+      "x0": 0.35,
+      "x1": 0.7,
+      "z": -2.7,
+      "per": 9
+     },
+     "seed": 2,
+     "v": 0.8
+    },
+    {
+     "jenis": "hujan-ikan",
+     "dari": "hero",
+     "mode": "tuang",
+     "mulai": 0.15,
+     "n": 8,
+     "gap": 0.2,
+     "zMin": -1.5
+    }
+   ]
+  },
+  "8": {
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -3.2,
+       1.65,
+       2.7
+      ],
+      "target": [
+       0.1,
+       0.9,
+       -0.8
+      ],
+      "fov": 42,
+      "aper": 1.0
+     },
+     {
+      "t": 1,
+      "pos": [
+       -2.9,
+       1.6,
+       2.5
+      ],
+      "target": [
+       0.1,
+       0.9,
+       -0.8
+      ],
+      "fov": 42,
+      "aper": 1.0
+     }
+    ]
+   },
+   "aktor": [
+    {
+     "id": "pengejek",
+     "x": 0.5,
+     "z": -0.2,
+     "aksi": "semprot",
+     "hadap": 1,
+     "yaw": 2.9
+    }
+   ],
+   "props": [
+    {
+     "jenis": "kabut",
+     "dari": "pengejek"
+    }
+   ],
+   "sawah": "kering"
+  },
+  "9": {
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       0.1,
+       1.5,
+       6.6
+      ],
+      "target": [
+       0.2,
+       1.05,
+       0
+      ],
+      "fov": 40,
+      "aper": 0.8
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.3,
+       1.45,
+       5.8
+      ],
+      "target": [
+       0.2,
+       1.05,
+       0
+      ],
+      "fov": 40,
+      "aper": 0.8
+     }
+    ]
+   },
+   "aktor": [
+    {
+     "id": "warga2",
+     "x": 0.76,
+     "z": -0.5,
+     "aksi": "tunjuk",
+     "hadap": -1,
+     "yaw": 0.2,
+     "aksi_akhir": "bicara",
+     "ganti": 0.4
+    },
+    {
+     "id": "pengejek",
+     "x": 0.3,
+     "z": 0.35,
+     "aksi": "salam",
+     "aksi_akhir": "pikul",
+     "ganti": 0.5,
+     "hadap": 1,
+     "yaw": 1.1,
+     "jalan_ke": 0.05,
+     "mulai": 0.58,
+     "lama": 0.42
+    }
+   ],
+   "props": [
+    {
+     "jenis": "kios",
+     "x": 0.74,
+     "z": -0.5
+    }
+   ],
+   "kartu": [
+    {
+     "jenis": "chip",
+     "teks": "BELI PUPUK LAGI",
+     "warna": "kuning",
+     "x": 0.5,
+     "y": 0.09,
+     "mulai": 0.1
+    }
+   ]
+  },
+  "10": {
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -0.2,
+       1.3,
+       5.6
+      ],
+      "target": [
+       0.2,
+       0.75,
+       -1.5
+      ],
+      "fov": 38,
+      "aper": 1.0
+     },
+     {
+      "t": 1,
+      "pos": [
+       0,
+       1.15,
+       4.6
+      ],
+      "target": [
+       0.3,
+       0.65,
+       -1.6
+      ],
+      "fov": 36,
+      "aper": 1.2
+     }
+    ]
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.4,
+     "aksi": "pikir",
+     "aksi_akhir": "bicara",
+     "ganti": 0.4,
+     "hadap": 1
+    }
+   ],
+   "props": [
+    {
+     "jenis": "parit",
+     "x0": 0.407,
+     "x1": 0.655,
+     "z": -0.95,
+     "selesai": true
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.68,
+     "rute": {
+      "x0": 0.45,
+      "x1": 0.9,
+      "z": -2.2,
+      "per": 7
+     },
+     "helm": true,
+     "hama": [
+      {
+       "x": 0.5
+      },
+      {
+       "x": 0.78,
+       "jenis": "gulma"
+      }
+     ]
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.6,
+     "rute": {
+      "x0": 0.55,
+      "x1": 0.95,
+      "z": -3.0,
+      "per": 9
+     },
+     "seed": 4,
+     "v": 0.7
+    }
+   ]
+  },
+  "11": {
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       0.3,
+       0.5,
+       -0.3
+      ],
+      "target": [
+       0.45,
+       0.36,
+       -3
+      ],
+      "fov": 40,
+      "aper": 1.4
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.5,
+       0.46,
+       -0.3
+      ],
+      "target": [
+       0.6,
+       0.36,
+       -3
+      ],
+      "fov": 38,
+      "aper": 1.4
+     }
+    ]
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.12,
+     "aksi": "tunjuk",
+     "hadap": 1
+    }
+   ],
+   "props": [
+    {
+     "jenis": "ikan",
+     "skala": 0.5,
+     "rute": {
+      "x0": 0.45,
+      "x1": 0.9,
+      "z": -2.2,
+      "per": 5
+     },
+     "helm": true,
+     "hama": [
+      {
+       "x": 0.3
+      },
+      {
+       "x": 0.55,
+       "jenis": "gulma"
+      },
+      {
+       "x": 0.8
+      }
+     ]
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.44,
+     "rute": {
+      "x0": 0.55,
+      "x1": 0.95,
+      "z": -2.8,
+      "per": 6
+     },
+     "seed": 4,
+     "v": 0.7,
+     "hama": [
+      {
+       "x": 0.4
+      },
+      {
+       "x": 0.7,
+       "jenis": "gulma"
+      }
+     ]
+    }
+   ]
+  },
+  "12": {
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       0.3,
+       0.5,
+       -0.3
+      ],
+      "target": [
+       0.45,
+       0.36,
+       -3
+      ],
+      "fov": 40,
+      "aper": 1.4
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.55,
+       0.46,
+       -0.3
+      ],
+      "target": [
+       0.65,
+       0.36,
+       -3
+      ],
+      "fov": 38,
+      "aper": 1.4
+     }
+    ]
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.12,
+     "aksi": "bicara",
+     "hadap": 1
+    }
+   ],
+   "props": [
+    {
+     "jenis": "ikan",
+     "skala": 0.5,
+     "rute": {
+      "x0": 0.45,
+      "x1": 0.9,
+      "z": -2.2,
+      "per": 7
+     },
+     "helm": true,
+     "kotoran": true
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.44,
+     "rute": {
+      "x0": 0.5,
+      "x1": 0.95,
+      "z": -2.9,
+      "per": 8
+     },
+     "seed": 4,
+     "v": 0.7,
+     "kotoran": true
+    }
+   ]
+  },
+  "13": {
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -0.2,
+       1.15,
+       6.2
+      ],
+      "target": [
+       0,
+       1.15,
+       0
+      ],
+      "fov": 40
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.35,
+       1.2,
+       4.6
+      ],
+      "target": [
+       0.15,
+       1.2,
+       0
+      ],
+      "fov": 38,
+      "aper": 1.0
+     }
+    ]
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.3,
+     "aksi": "angkat",
+     "hadap": 1
+    }
+   ],
+   "props": [
+    {
+     "jenis": "hujan-ikan",
+     "dari": "hero",
+     "mode": "pop",
+     "mulai": 0.15,
+     "n": 6,
+     "gap": 0.2
+    },
+    {
+     "jenis": "parit",
+     "x0": 0.407,
+     "x1": 0.655,
+     "z": -0.95,
+     "selesai": true
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.3,
+     "rute": {
+      "x0": 0.43,
+      "x1": 0.63,
+      "z": -0.95,
+      "per": 6
+     },
+     "y": 0.12,
+     "seed": 3
+    }
+   ]
+  },
+  "14": {
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       0.6,
+       1.0,
+       4.9
+      ],
+      "target": [
+       0.2,
+       1.2,
+       0
+      ],
+      "fov": 40,
+      "aper": 1.0
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.45,
+       1.1,
+       4.1
+      ],
+      "target": [
+       0.15,
+       1.2,
+       0
+      ],
+      "fov": 40,
+      "aper": 1.2
+     }
+    ]
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.3,
+     "aksi": "senang",
+     "hadap": 1
+    },
+    {
+     "id": "pengejek",
+     "x": 0.74,
+     "aksi": "tolak",
+     "aksi_akhir": "kaget",
+     "ganti": 0.3,
+     "hadap": -1
+    }
+   ],
+   "props": [
+    {
+     "jenis": "teks",
+     "x": 0.5,
+     "teks": "22 JUTA",
+     "sub": "per hektare",
+     "anim": "muncul",
+     "dy": -600,
+     "mulai": 0.5
+    },
+    {
+     "jenis": "koin",
+     "x": 0.5,
+     "jumlah": 8,
+     "skala": 1.8,
+     "anim": "muncul",
+     "mulai": 0.55,
+     "z": 0.9
+    },
+    {
+     "jenis": "koin",
+     "x": 0.38,
+     "jumlah": 5,
+     "skala": 1.4,
+     "anim": "jatuh",
+     "mulai": 3.0,
+     "z": 0.5
+    },
+    {
+     "jenis": "koin",
+     "x": 0.62,
+     "jumlah": 5,
+     "skala": 1.4,
+     "anim": "jatuh",
+     "mulai": 3.4,
+     "z": 0.7
+    },
+    {
+     "jenis": "koin",
+     "x": 0.5,
+     "jumlah": 5,
+     "skala": 1.4,
+     "anim": "jatuh",
+     "mulai": 3.8,
+     "z": 1.0
+    },
+    {
+     "jenis": "koin",
+     "x": 0.3,
+     "jumlah": 5,
+     "skala": 1.4,
+     "anim": "jatuh",
+     "mulai": 4.2,
+     "z": 0.9
+    },
+    {
+     "jenis": "koin",
+     "x": 0.7,
+     "jumlah": 5,
+     "skala": 1.4,
+     "anim": "jatuh",
+     "mulai": 4.6,
+     "z": 0.6
+    },
+    {
+     "jenis": "koin",
+     "x": 0.45,
+     "jumlah": 5,
+     "skala": 1.4,
+     "anim": "jatuh",
+     "mulai": 5.0,
+     "z": 0.8
+    },
+    {
+     "jenis": "parit",
+     "x0": 0.407,
+     "x1": 0.655,
+     "z": -0.95,
+     "selesai": true
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.3,
+     "rute": {
+      "x0": 0.43,
+      "x1": 0.63,
+      "z": -0.95,
+      "per": 6
+     },
+     "y": 0.12,
+     "seed": 3
+    }
+   ],
+   "kartu": [
+    {
+     "jenis": "chip",
+     "teks": "LAPORAN 2016",
+     "warna": "kuning",
+     "x": 0.5,
+     "y": 0.09,
+     "mulai": 0.02
+    }
+   ]
+  },
+  "15": {
+   "kamera": "geser-kanan",
+   "efek": "kilat",
+   "kilatT": 0.72,
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.3,
+     "aksi": "senang",
+     "hadap": 1
+    },
+    {
+     "id": "pengejek",
+     "x": 0.95,
+     "aksi": "bahu",
+     "jalan_ke": 0.64,
+     "mulai": 0,
+     "lama": 0.7,
+     "hadap": -1
+    }
+   ],
+   "props": [
+    {
+     "jenis": "parit",
+     "x0": 0.407,
+     "x1": 0.655,
+     "z": -0.95,
+     "selesai": true
+    },
+    {
+     "jenis": "ikan",
+     "skala": 0.3,
+     "rute": {
+      "x0": 0.43,
+      "x1": 0.63,
+      "z": -0.95,
+      "per": 6
+     },
+     "y": 0.12,
+     "seed": 3
+    }
+   ]
+  }
+ },
+ "pisah": [
+  12,
+  [
+   8,
+   "lalu"
+  ]
+ ]
+}

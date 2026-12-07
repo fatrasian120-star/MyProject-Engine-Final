@@ -1,0 +1,44 @@
+[01] ~4 dtk  -> simpan sebagai suara/01.wav
+Padi baru ditanam, tapi aku sudah melepas RATUSAN ikan ke sawah.
+
+[02] ~3 dtk  -> simpan sebagai suara/02.wav
+Sawahku di Jawa Barat cuma satu hektare.
+
+[03] ~4 dtk  -> simpan sebagai suara/03.wav
+Itu seluruh nafkah keluargaku. Tetanggaku, Pak Haji, melongok dari pematang.
+
+[04] ~5 dtk  -> simpan sebagai suara/04.wav
+Pak Haji tertawa sampai memegangi perut. Ikan di sawah? Padimu nanti dimakan ikan!
+
+[05] ~6 dtk  -> simpan sebagai suara/05.wav
+Aku tidak membantah. Aku cuma menggali parit kecil di tepi petak, supaya ikan punya tempat berteduh.
+
+[06] ~6 dtk  -> simpan sebagai suara/06.wav
+Seminggu kemudian, ikan-ikan itu berenang di sela batang padi, dan Pak Haji tertawa lebih KERAS.
+
+[07] ~3 dtk  -> simpan sebagai suara/07.wav
+Sebulan kemudian, orang sekampung lewat sambil geleng-geleng.
+
+[08] ~2 dtk  -> simpan sebagai suara/08.wav
+Pak Haji menyemprot sawahnya lagi,
+
+[09] ~2 dtk  -> simpan sebagai suara/09.wav
+lalu membeli pupuk tambahan.
+
+[10] ~4 dtk  -> simpan sebagai suara/10.wav
+Kamu tahu, ikan itu seperti PETUGAS KEBERSIHAN di sawah.
+
+[11] ~3 dtk  -> simpan sebagai suara/11.wav
+Mereka memakan hama kecil dan gulma.
+
+[12] ~4 dtk  -> simpan sebagai suara/12.wav
+Kotorannya jadi pupuk untuk padi. Satu lahan, DUA hasil.
+
+[13] ~2 dtk  -> simpan sebagai suara/13.wav
+Saat panen, ikan ikut diangkat.
+
+[14] ~6 dtk  -> simpan sebagai suara/14.wav
+Laporan tahun 2016 menyebut tambahan penghasilannya bisa mencapai 22 juta rupiah per hektare per musim.
+
+[15] ~5 dtk  -> simpan sebagai suara/15.wav
+Pak Haji datang ke rumahku sore itu, dan dia membawa CANGKULNYA sendiri.
