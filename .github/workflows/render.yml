@@ -1,0 +1,57 @@
+# Render video 3D di GitHub. Jalankan manual: Actions > render > Run workflow.
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Folder cerita (harus berisi storyboard.json dan suara/voice.mp3)"
+        default: "stories/001-minapadi"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      STORY: ${{ inputs.story }}
+      NODE_PATH: ${{ github.workspace }}/node_modules
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+
+      - name: Pasang dependensi
+        run: |
+          pip install numpy pillow pytest
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          ffmpeg -version | head -1
+
+      - name: Tes cepat
+        run: pytest -q
+
+      - name: Render 3D (sekitar 15-25 menit, di CPU)
+        run: python -m engine.cli render3d "$STORY"
+
+      - name: QA video
+        run: python -m engine.cli qa "$STORY"
+
+      - name: Paket upload
+        run: python -m engine.cli paket "$STORY"
+
+      - name: Versi kecil (mudah dikirim ke HP)
+        run: |
+          SLUG=$(basename "$STORY")
+          ffmpeg -y -v error -i "out/$SLUG.mp4" -c:v libx264 -crf 27 -preset veryfast -c:a aac -b:a 128k "out/$SLUG-kecil.mp4"
+          ls -la out
+
+      - name: Simpan hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ github.run_number }}
+          path: |
+            out/*.mp4
+            out/upload-*/
+            ${{ inputs.story }}/qa.md
+          retention-days: 14
