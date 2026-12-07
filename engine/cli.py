@@ -23,6 +23,9 @@ def main():
         if cmd == "sheet": return render.main(["sheet", sbp, str(out / (d.name + "-sheet.png"))])
         return render.main(["frame", sbp, rest[1], rest[2], str(out / f"{d.name}-s{rest[1]}.png")])
     if cmd == "render3d": return render3d.main(rest)
+    if cmd == "bagi": return render3d.main_bagi(rest)
+    if cmd == "render3d-bagian": return render3d.main_bagian(rest)
+    if cmd == "gabung": return render3d.main_gabung(rest)
     if cmd == "qa": return qa.main(rest)
     if cmd == "paket": return paket.main(rest)
     print(f"perintah '{cmd}' belum tersedia (lihat docs/ROADMAP.md)"); return 2

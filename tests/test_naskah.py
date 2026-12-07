@@ -84,3 +84,13 @@ def test_render_frame_ukuran_dan_set_sawah():
     im = render.frame_at(sb, 3, 1.2)  # scene bubble
     assert im.size == (1080, 1920)
     assert sb["scenes"][0]["set"] == "sawah"
+
+
+def test_bagi_menutup_semua_scene():
+    from pathlib import Path
+    from engine import render3d
+    story = Path(__file__).resolve().parent.parent / "stories" / "001-minapadi"
+    if not (story / "storyboard.json").exists(): return
+    m = render3d.bagi(str(story), 12)["include"]
+    assert m[0]["dari"] == 0 and all(a["sampai"] == b["dari"] for a, b in zip(m, m[1:]))
+    assert m[-1]["sampai"] == len(render3d.render.load_sb(str(story / "storyboard.json"))["scenes"]) and len(m) <= 12

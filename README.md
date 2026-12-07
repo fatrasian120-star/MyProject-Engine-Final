@@ -75,7 +75,7 @@ Menghasilkan `out/upload-001-minapadi/`: video, thumbnail, 3 judul, deskripsi (+
 ## Render di GitHub (Actions)
 1. Push repo ini ke GitHub (pastikan `stories/<cerita>/storyboard.json` dan `stories/<cerita>/suara/voice.mp3` ikut ter-commit).
 2. Buka tab **Actions → render → Run workflow**, isi folder cerita (mis. `stories/001-minapadi`).
-3. Tunggu ±15–25 menit, lalu unduh **Artifacts** (`video-<nomor>`): video penuh, versi kecil, folder `upload-<cerita>`, dan `qa.md`.
+3. Render berjalan paralel (isi `bagian`, default 12 job): ±6–10 menit. Unduh **Artifacts** (`video-<nomor>`): video penuh, folder `upload-<cerita>` (tanpa salinan video), dan `qa.md`.
 
 ## Unzip langsung di GitHub
 Upload `cerita-engine-final.zip` ke root repo (Add file → Upload files). Workflow **unzip** mengekstraknya, meng-commit isinya, dan menghapus zip. Folder `.github/workflows` hanya ikut terekstrak jika ada secret `PUSH_TOKEN` (PAT dengan izin `repo` + `workflow`); selain itu salin `render.yml` secara manual.
