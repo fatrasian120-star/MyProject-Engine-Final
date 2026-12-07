@@ -1,0 +1,43 @@
+name: unzip
+on:
+  push:
+    paths: ["*.zip"]
+  workflow_dispatch:
+    inputs:
+      zip:
+        description: "Nama file zip di root repo"
+        default: "cerita-engine-final.zip"
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PUSH_TOKEN || github.token }}
+      - name: Ekstrak zip ke repo
+        env:
+          ZIP_INPUT: ${{ inputs.zip }}
+          PAKAI_PAT: ${{ secrets.PUSH_TOKEN != '' }}
+        run: |
+          set -e
+          ZIP="${ZIP_INPUT:-$(ls -t *.zip 2>/dev/null | head -1)}"
+          if [ -z "$ZIP" ] || [ ! -f "$ZIP" ]; then echo "Tidak ada file zip, selesai."; exit 0; fi
+          echo "Mengekstrak: $ZIP"
+          rm -rf /tmp/ex && mkdir /tmp/ex && unzip -q "$ZIP" -d /tmp/ex
+          SRC=/tmp/ex
+          if [ "$(ls -A /tmp/ex | wc -l)" = "1" ] && [ -d "/tmp/ex/$(ls /tmp/ex)" ]; then SRC="/tmp/ex/$(ls /tmp/ex)"; fi
+          EXCL=""
+          if [ "$PAKAI_PAT" != "true" ]; then EXCL="--exclude=./.github/workflows"; echo "Tanpa PUSH_TOKEN: .github/workflows dilewati."; fi
+          tar -C "$SRC" $EXCL --exclude=./.git -cf - . | tar -xf -
+          git rm -q --cached "$ZIP" 2>/dev/null || true
+          rm -f "$ZIP"
+      - name: Commit hasil ekstrak
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Tidak ada perubahan."; exit 0; fi
+          git commit -m "Ekstrak zip ke repo"
+          git push
